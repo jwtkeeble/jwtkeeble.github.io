@@ -5,7 +5,7 @@ type: "Contributed Talk"
 talk_type: "Contributed Talk"
 permalink: /talks/2019-08-01-solving-many-body-nuclear-problem-neural-networks-inpc
 venue: "International Nuclear Physics Conference"
-date: 2019-08-01
+date: 2019-07-29
+date_text: "July 29 – August 2, 2019"
 location: "Glasgow, U.K."
-link: "https://www.iopconferences.org/iop/frontend/reg/absViewDocumentFE.csp?documentID=27528&eventID=1303"
 ---
