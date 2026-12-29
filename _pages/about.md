@@ -1,26 +1,90 @@
 ---
+layout: splash
 permalink: /
 title: "James W. T. Keeble"
-author_profile: true
+excerpt: "Computational physicist and research software engineer building machine-learning models and GPU software for hard scientific problems. Open to new roles in industry and academia."
 redirect_from: 
   - /about/
   - /about.html
 ---
 
-I'm a computational physicist and research software engineer with a Ph.D. in theoretical physics from the University of Surrey. I build machine-learning models and high-performance scientific software. I'm currently an independent researcher working with Bielefeld University, after a postdoc there building multi-GPU neural-network simulations of atomic nuclei in JAX and GPU eigensolvers in Julia/CUDA.
+<div class="home">
 
-I'm open to new roles in machine learning and scientific computing.
+<section class="home__intro">
+  <img class="home__photo" src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" alt="James W. T. Keeble" width="180" height="180">
+  <div>
+    <h1>James W. T. Keeble</h1>
+    <p class="home__tagline">I build machine-learning models and GPU software for hard scientific problems.</p>
+    <p>I'm a computational physicist and research software engineer with a PhD in theoretical nuclear physics. I work across the stack, from neural-network architectures and optimisers to custom CUDA kernels.</p>
+    <p class="home__links">
+      <a class="btn" href="mailto:{{ site.author.email }}">Email me</a>
+      <a class="btn" href="{{ '/cv/' | relative_url }}">View CV</a>
+      <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+      <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}">LinkedIn</a>
+      <a href="{{ site.author.googlescholar }}">Google Scholar</a>
+      <span class="home__muted">{{ site.author.location }}</span>
+    </p>
+  </div>
+</section>
 
-## Highlights
+<section>
+  <h2 id="looking-for">What I'm looking for</h2>
+  <p>I'm looking for my next role, in industry or academia, where machine learning, high-performance computing and science meet:</p>
+  <ul>
+    <li><strong>Machine learning:</strong> research scientist, research engineer or ML engineer</li>
+    <li><strong>GPU and HPC:</strong> performance engineering and multi-GPU scientific software</li>
+    <li><strong>Research software:</strong> engineering roles at universities, labs and institutes</li>
+    <li><strong>Academic research:</strong> postdocs, fellowships and collaborations</li>
+  </ul>
+  <p>If that sounds like your team, <a href="mailto:{{ site.author.email }}">email me</a>.</p>
+</section>
 
-- **GPU-scale scientific code:** custom CUDA.jl kernels and a re-engineered MCMC sampler that took our quantum-resource calculations from 24 to 44 qubits (10⁵ to 10¹⁰ sampled states), cutting runtimes from months to hours.
-- **Better optimisers:** Decisional Gradient Descent, a game-theoretic extension of stochastic reconfiguration that outperforms it ([paper](/publication/2024-01-31-second-order-optimisation), [software](/software/)).
-- **PyTorch Pace-Setter Award, 2023:** [first recipient](https://pytorch.org/ecosystem/contributor-awards-2023/#:~:text=PYTORCH%20PACE%2DSETTER,James%20Keeble) of the PyTorch Foundation's contributor award.
+<section>
+  <h2 id="projects">Selected projects</h2>
+  <div class="home__cards">
+    <article class="home__card">
+      <h3>THAMES: GPU nuclear shell-model solver</h3>
+      <p>Finds the lowest states of atomic nuclei by exact diagonalisation, on one or more GPUs, and measures their entanglement and “magic” (how hard a quantum state is to simulate classically). It solves a 110-million-dimensional problem in about 50 s on a laptop GPU, down from 172 s before optimisation, and agrees with two established codes across 79 test cases.</p>
+      <p class="home__muted">Julia · CUDA.jl · MPI</p>
+      <p>Background papers: <a href="{{ '/publication/2025-03-11-quantum-magic-and-multipartite-entanglement' | relative_url }}">magic and entanglement in nuclei</a> (2025) and <a href="{{ '/publication/2026-11-05-non-local-quantum-correlations-in-nuclei' | relative_url }}">non-local correlations in nuclei</a> (2026)</p>
+      <p class="home__card-links">Code release in preparation</p>
+    </article>
+    <article class="home__card">
+      <h3>nucleax: neural quantum states for nuclei</h3>
+      <p>Trains neural-network wavefunctions to find the ground states of nuclei, using variational Monte Carlo. Its best model gets within about 1% of the exact magnesium-24 energy after 12 minutes or less on a laptop GPU. It is a compact version of the code behind our paper, which showed that states with more magic are harder to learn.</p>
+      <p class="home__muted">Python · JAX · Equinox</p>
+      <p class="home__card-links"><a href="{{ '/publication/2026-03-30-neural-quantum-states-non-stabilizer' | relative_url }}">Paper</a> <span>Code release in preparation</span></p>
+    </article>
+    <article class="home__card">
+      <h3>Decisional Gradient Descent</h3>
+      <p>An optimiser derived from game theory. In our test case, a continuous quantum system, it was more stable, more accurate and faster to converge than improved versions of the widely used KFAC optimiser.</p>
+      <p class="home__muted">Python · PyTorch</p>
+      <p class="home__card-links"><a href="{{ '/publication/2024-01-31-second-order-optimisation' | relative_url }}">Paper</a> <a href="https://github.com/jwtkeeble/second-order-optimization-NQS">Code</a></p>
+    </article>
+    <article class="home__card">
+      <h3>SpinlessFermions</h3>
+      <p>Trains an antisymmetric neural network to find the ground states of trapped fermions in one dimension. In benchmarks with two to six particles, it gave the best energies of the methods compared across a wide range of interaction strengths.</p>
+      <p class="home__muted">Python · PyTorch</p>
+      <p class="home__card-links"><a href="{{ '/publication/2023-12-29-machine-learning-one-dimensional' | relative_url }}">Paper</a> <a href="https://github.com/jwtkeeble/SpinlessFermions">Code</a></p>
+    </article>
+  </div>
+  <p>See all <a href="{{ '/software/' | relative_url }}">software</a> and <a href="{{ '/publications/' | relative_url }}">publications</a>.</p>
+</section>
 
-**Tools:** Python · PyTorch · JAX · Julia · CUDA.jl · HPC (SLURM, Apptainer) · CI/CD
+<section>
+  <h2 id="background">Background</h2>
+  <dl class="home__timeline">
+    <dt>2026 – present</dt>
+    <dd><strong>Independent researcher</strong>, in collaboration with Bielefeld University</dd>
+    <dt>2024 – 2026</dt>
+    <dd><strong>Postdoctoral researcher</strong>, Bielefeld University. Multi-GPU neural-network simulations and eigensolvers for atomic nuclei.</dd>
+    <dt>2018 – 2023</dt>
+    <dd><strong>PhD, theoretical nuclear physics</strong>, University of Surrey</dd>
+    <dt>2018</dt>
+    <dd><strong>MPhys Physics</strong>, first-class honours, University of Surrey</dd>
+  </dl>
+  <p><strong>Recognition:</strong> first recipient of the PyTorch Foundation's <a href="https://pytorch.org/ecosystem/contributor-awards-2023/#:~:text=PYTORCH%20PACE%2DSETTER,James%20Keeble">Pace-Setter Award</a>, 2023</p>
+  <p><strong>Tools:</strong> Python, PyTorch, JAX, Julia, CUDA.jl, MPI, SLURM, Apptainer, CI/CD</p>
+</section>
 
-## Research
-
-I use neural networks to represent quantum many-body wavefunctions of atomic nuclei. I study how entanglement and non-stabilizerness ("magic") limit classical simulation, and I develop optimisers that make variational Monte Carlo training faster and more stable.
-
-See [Publications](/publications/), [Talks](/talks/) and [Software](/software/) for details.
+</div>
