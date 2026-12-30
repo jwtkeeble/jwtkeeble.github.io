@@ -182,12 +182,6 @@ html[data-theme="dark"] .home {
     height: auto;
   }
 
-  rect {
-    width: 11px;
-    height: 11px;
-    rx: 1.5px;
-  }
-
   .cell {
     fill: var(--home-hi);
     fill: color-mix(in oklab, var(--home-hi) var(--t), var(--home-lo));
@@ -291,6 +285,17 @@ html[data-theme="dark"] .home {
   .stable {
     background: none;
     border: 2px solid var(--global-text-color);
+  }
+
+  .closure {
+    display: inline-block;
+    width: 1.4em;
+    height: 0;
+    margin: 0 0.5em 0 0.6em;
+    background: none;
+    border-top: 2px dashed var(--home-muted);
+    border-radius: 0;
+    vertical-align: middle;
   }
 }
 

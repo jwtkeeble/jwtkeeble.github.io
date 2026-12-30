@@ -63,7 +63,7 @@ redirect_from:
   <div class="home__cards">
     <article class="home__card">
       <h3>nucleax: neural quantum states for nuclei</h3>
-      <p>Trains neural-network wavefunctions to find the ground states of nuclei. Its best model gets within about 1% of the exact magnesium-24 energy after 12 minutes or less on a laptop GPU. It is a compact version of the code behind our 2026 paper, which showed that states with more magic are harder to learn.</p>
+      <p>Trains neural-network wavefunctions to find the ground states of nuclei. Its best model gets within about 1% of the exact magnesium-24 energy after 12 minutes or less on a laptop GPU. It is a compact version of the code behind our 2026 paper on neural quantum states, which showed that states with more magic are harder to learn.</p>
       <p class="home__tools">Python, JAX, Equinox. Code release in preparation.</p>
       <p class="home__links"><a href="{{ '/publication/2026-03-30-neural-quantum-states-non-stabilizer' | relative_url }}">Paper</a></p>
     </article>
