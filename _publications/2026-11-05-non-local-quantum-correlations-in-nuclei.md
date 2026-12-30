@@ -28,3 +28,7 @@ We find that the previously established bound 4*F*<sub>A</sub> ≤ *M*<sup>NL</s
 **Authors:** James W. T. Keeble, Caroline E. P. Robin, Federico Rocco, and Martin J. Savage
 
 **Links:** [arXiv:2611.08776](https://arxiv.org/abs/2611.08776) · [PDF](https://arxiv.org/pdf/2611.08776) · [INSPIRE HEP](https://inspirehep.net/arxiv/2611.08776)
+
+<!-- Uncomment when the blog post is published (it is in _drafts/ until then):
+**Blog post:** [A plain-language summary with interactive figures](/posts/2026-12-08/nonlocal-magic-nuclei/)
+-->

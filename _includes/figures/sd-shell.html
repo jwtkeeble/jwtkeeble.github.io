@@ -1,0 +1,174 @@
+<!-- Interactive sd-shell diagram, adapted from Fig. 1 of arXiv:2603.28646 (images/nqs-non-stabilizer/fig1-ism-rbm.tex) -->
+<figure class="sdshell" id="sdshell">
+<style>
+  .sdshell { margin: 1.5em 0; display: block; }
+  .sdshell svg { width: 100%; height: auto; display: block; }
+  .sdshell .controls { display: flex; flex-wrap: wrap; gap: .4em; justify-content: center; margin-bottom: .5em; }
+  .sdshell button { font: inherit; font-size: .8em; padding: .3em .8em; border: 1px solid #848b95; border-radius: 4px;
+                    background: transparent; color: inherit; cursor: pointer; }
+  .sdshell button[aria-pressed="true"] { background: #848b95; color: #fff; }
+  .sdshell .info { font-size: .85em; text-align: center; margin: .4em 0; }
+  .sdshell text { fill: currentColor; font-size: 19px; }
+  .sdshell figcaption { color: inherit; font-family: inherit; font-size: .75em; opacity: .75; text-align: center; }
+  .sdshell .orb { font-style: italic; }
+  .sdshell .n { --c: #5b8ff9; }
+  .sdshell .p { --c: #f06a6a; }
+  .sdshell circle.full { fill: var(--c); stroke: var(--c); stroke-width: 2.5; }
+  .sdshell circle.empty { fill: transparent; stroke: var(--c); stroke-width: 2.5; opacity: .7; }
+  .sdshell path.jump { fill: none; stroke: var(--c); stroke-width: 2.5; }
+</style>
+<div class="controls"></div>
+<svg viewBox="0 0 660 520" role="img" aria-label="Neutron and proton orbitals of a nucleus with an oxygen-16 core and an sd valence space"></svg>
+<p class="info" aria-live="polite"></p>
+<figcaption>Grey particles form the frozen oxygen-16 core. Coloured particles move within the <em>sd</em> shell (dashed box). Hover over a slot to see its quantum numbers. Adapted from Fig. 1 of <a href="https://arxiv.org/abs/2603.28646">arXiv:2603.28646</a>.</figcaption>
+<script>
+(function () {
+  var root = document.getElementById("sdshell"), svg = root.querySelector("svg"),
+      info = root.querySelector(".info"), controls = root.querySelector(".controls");
+  var NS = "http://www.w3.org/2000/svg", CX = 380, STEP = 34, R = 14;
+  /* valence orbitals, lowest first: label, twice j, height, half-width of the level line */
+  var SD = [["1d", 5, 290, 212], ["2s", 1, 215, 241], ["1d", 3, 140, 266]];
+  var CORE = [["1s", 1, 465, 80], ["1p", 3, 415, 139], ["1p", 1, 365, 180]];
+  /* name, valence protons, valence neutrons */
+  var NUCLEI = [["¹⁸O", 0, 2, "oxygen-18"], ["²⁰Ne", 2, 2, "neon-20"], ["²⁴Mg", 4, 4, "magnesium-24"],
+                ["²⁸Si", 6, 6, "silicon-28"], ["³⁶Ar", 10, 10, "argon-36"]];
+
+  /* the 12 valence states of one species, in filling order: pairs +m, -m */
+  var states = [];
+  SD.forEach(function (o, level) {
+    for (var m = o[1]; m > 0; m -= 2) states.push({ level: level, m: m }, { level: level, m: -m });
+  });
+
+  /* number of ways to place k particles, by total 2m */
+  function ways(k) {
+    var t = [{ 0: 1 }];
+    for (var i = 1; i <= k; i++) t.push({});
+    states.forEach(function (s) {
+      for (var n = k; n > 0; n--)
+        for (var M in t[n - 1]) {
+          var key = Number(M) + s.m;
+          t[n][key] = (t[n][key] || 0) + t[n - 1][M];
+        }
+    });
+    return t[k];
+  }
+  function count(z, n) {
+    var a = ways(z), b = ways(n), total = 0;
+    for (var M in a) total += a[M] * (b[-M] || 0);
+    return total;
+  }
+  function lowest(k) { return states.map(function (_, i) { return i < k; }); }
+  function pick(k) {
+    var idx = states.map(function (_, i) { return i; });
+    for (var i = idx.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1)), tmp = idx[i]; idx[i] = idx[j]; idx[j] = tmp;
+    }
+    var occ = states.map(function () { return false; });
+    idx.slice(0, k).forEach(function (i) { occ[i] = true; });
+    return occ;
+  }
+  function totalM(occ) { return states.reduce(function (s, st, i) { return s + (occ[i] ? st.m : 0); }, 0); }
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  /* slot position: neutrons to the left, protons to the right, m increasing left to right */
+  function slotX(species, twoJ, m) {
+    var i = (m + twoJ) / 2, half = (twoJ + 1) / 2;
+    return CX + (species === "n" ? i - twoJ - 0.5 : i + 0.5) * STEP + (species === "n" ? 0 : 0);
+  }
+  function level(o) {
+    el("line", { x1: CX - o[3], x2: CX + o[3], y1: o[2], y2: o[2], stroke: "#848b95", "stroke-width": 2 });
+    var t = el("text", { x: 20, y: o[2] + 6, "class": "orb" }, svg, o[0]);
+    el("tspan", { "font-size": "13px", dy: 5 }, t, o[1] + "/2");
+  }
+  function slot(species, o, m, cls) {
+    var c = el("circle", { cx: slotX(species, o[1], m), cy: o[2], r: R, "class": cls }, el("g", { "class": species }));
+    el("title", {}, c, (species === "n" ? "neutron " : "proton ") + o[0] + o[1] + "/2, m = " + (m > 0 ? "+" : "−") +
+       Math.abs(m) + "/2");
+    return c;
+  }
+
+  function draw(nucleus, occ) {
+    svg.textContent = "";
+    var marker = el("defs", {});
+    ["n", "p"].forEach(function (s) {
+      var mk = el("marker", { id: "sd-tip-" + s, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5,
+                              markerHeight: 5, orient: "auto-start-reverse" }, marker);
+      el("path", { d: "M0 0L10 5L0 10z", fill: s === "n" ? "#5b8ff9" : "#f06a6a" }, mk);
+    });
+    el("path", { d: "M" + (CX - 275) + " 65 Q " + CX + " 940 " + (CX + 275) + " 65", fill: "rgba(128,128,128,.08)",
+                 stroke: "#848b95", "stroke-width": 1.2 });
+    el("rect", { x: CX - 258, y: 105, width: 516, height: 218, rx: 4, fill: "rgba(255,165,0,.08)", stroke: "#848b95",
+                 "stroke-width": 2, "stroke-dasharray": "9 5" });
+    el("line", { x1: CX, x2: CX, y1: 60, y2: 500, stroke: "#848b95", "stroke-width": 1 });
+    /* species headings; the Greek letters are LaTeX glyph outlines, since the page font's nu looks like a v */
+    [["Neutrons,", "#5b8ff9", CX - 130, "M1.83 -0.24Q1.47 -0.24 1.47 -0.62L3.95 -10.47Q4.06 -10.97 4.09 -11.25Q4.09 -11.72 2.21 -11.72Q1.91 -11.72 1.91 -12.10Q1.93 -12.17 1.98 -12.36Q2.03 -12.54 2.10 -12.64Q2.18 -12.74 2.32 -12.74L6.23 -13.05Q6.58 -13.05 6.58 -12.68L3.74 -1.31Q6.03 -2.08 7.96 -3.70Q9.90 -5.33 11.23 -7.54Q12.57 -9.75 13.17 -12.13Q13.28 -12.54 13.62 -12.80Q13.96 -13.05 14.39 -13.05Q14.77 -13.05 15.01 -12.82Q15.25 -12.60 15.25 -12.22Q15.25 -11.75 14.87 -10.79Q14.49 -9.84 14.12 -9.09Q12.97 -6.81 11.07 -4.91Q9.88 -3.72 8.51 -2.80Q7.15 -1.88 5.66 -1.23Q4.18 -0.59 2.52 -0.24L1.83 -0.24Z"],
+     ["Protons,", "#f06a6a", CX + 130, "M2.93 -0.75Q2.93 -0.91 3.04 -1.22Q3.85 -2.90 4.55 -4.53Q5.25 -6.15 5.81 -7.68Q6.37 -9.22 6.84 -10.97L4.98 -10.97Q3.92 -10.97 3.00 -10.30Q2.08 -9.63 1.47 -8.61Q1.42 -8.50 1.30 -8.50L0.97 -8.50Q0.69 -8.50 0.69 -8.78Q0.69 -8.84 0.75 -8.95Q1.70 -10.57 2.78 -11.66Q3.87 -12.76 5.22 -12.76L15.75 -12.76Q16.05 -12.76 16.25 -12.56Q16.47 -12.37 16.47 -12.03Q16.47 -11.60 16.16 -11.28Q15.86 -10.97 15.43 -10.97L11.74 -10.97Q11.27 -8.68 11.23 -6.52Q11.23 -3.73 12.21 -1.48Q12.29 -1.30 12.29 -1.12Q12.29 -0.81 12.11 -0.54Q11.92 -0.27 11.63 -0.10Q11.34 0.07 11.02 0.07Q10.25 0.07 9.97 -1.18Q9.69 -2.42 9.69 -3.60Q9.69 -5.26 9.97 -6.79Q10.25 -8.33 10.88 -10.97L7.72 -10.97Q5.42 -1.68 4.96 -0.72Q4.54 0.07 3.82 0.07Q3.47 0.07 3.20 -0.17Q2.93 -0.40 2.93 -0.75Z"]].forEach(function (h) {
+      el("text", { x: h[2] + 36, y: 45, "text-anchor": "end", style: "fill:" + h[1] + ";font-weight:bold;font-size:24px" },
+         svg, h[0]);
+      el("path", { d: h[3], fill: h[1], stroke: h[1], "stroke-width": 0.6, transform: "translate(" + (h[2] + 43) + " 45)" });
+    });
+    CORE.forEach(function (o) {
+      level(o);
+      ["n", "p"].forEach(function (s) {
+        for (var m = -o[1]; m <= o[1]; m += 2)
+          slot(s, o, m, "full").style.cssText = "fill:#848b95;stroke:#848b95";
+      });
+    });
+    SD.forEach(level);
+    ["n", "p"].forEach(function (s) {
+      var k = s === "p" ? nucleus[1] : nucleus[2], start = lowest(k), from = [], to = [];
+      states.forEach(function (st, i) {
+        slot(s, SD[st.level], st.m, occ[s][i] ? "full" : "empty");
+        if (start[i] && !occ[s][i]) from.push(st);
+        if (!start[i] && occ[s][i]) to.push(st);
+      });
+      /* arrows: particles moved relative to the lowest filling */
+      from.forEach(function (a, i) {
+        var b = to[i], x1 = slotX(s, SD[a.level][1], a.m), y1 = SD[a.level][2],
+            x2 = slotX(s, SD[b.level][1], b.m), y2 = SD[b.level][2],
+            bend = (s === "n" ? -1 : 1) * (a.level === b.level ? 0 : 30),
+            lift = a.level === b.level ? -45 : 0, dy = y2 < y1 ? 1 : y2 > y1 ? -1 : 0;
+        el("path", { d: "M" + x1 + " " + (y1 - (dy >= 0 ? R : -R)) + " Q " + ((x1 + x2) / 2 + bend) + " " +
+                        ((y1 + y2) / 2 + lift) + " " + x2 + " " + (y2 + (dy > 0 ? R : -R)),
+                     "class": "jump", "marker-end": "url(#sd-tip-" + s + ")" }, el("g", { "class": s }));
+      });
+    });
+  }
+
+  var current = NUCLEI[2];
+  function show(shuffle) {
+    var occ = { p: lowest(current[1]), n: lowest(current[2]) };
+    if (shuffle) {
+      do { occ = { p: pick(current[1]), n: pick(current[2]) }; } while (totalM(occ.p) + totalM(occ.n) !== 0);
+    }
+    draw(current, occ);
+    info.textContent = current[3] + ": " + current[1] + " valence protons and " + current[2] + " valence neutrons, " +
+      count(current[1], current[2]).toLocaleString("en-GB") + " allowed arrangements. Showing " +
+      (shuffle ? "a random one (arrows: what moved)." : "the lowest filling.");
+  }
+
+  var buttons = NUCLEI.map(function (nucleus) {
+    var b = document.createElement("button");
+    b.type = "button"; b.textContent = nucleus[0]; b.setAttribute("aria-pressed", nucleus === current);
+    b.addEventListener("click", function () {
+      current = nucleus;
+      buttons.forEach(function (other) { other.setAttribute("aria-pressed", other === b); });
+      show(false);
+    });
+    controls.appendChild(b);
+    return b;
+  });
+  var other = document.createElement("button");
+  other.type = "button"; other.textContent = "Another arrangement ↻";
+  other.addEventListener("click", function () { show(true); });
+  controls.appendChild(other);
+  show(true);
+})();
+</script>
+</figure>

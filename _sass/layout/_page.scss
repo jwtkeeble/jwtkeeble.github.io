@@ -133,9 +133,7 @@
       padding-left: 1em;
       padding-right: 1em;
 
-      @include breakpoint($x-large) {
-        max-width: $x-large;
-      }
+      max-width: $x-large; // use the window width, not the narrower page column
     }
 
     .page__title,
@@ -146,15 +144,16 @@
       text-shadow: 1px 1px 4px rgba(#000, 0.5);
     }
 
-    .page__lead {
-      max-width: $medium;
-    }
-
     .page__title {
       font-size: $type-size-2;
+      text-wrap: balance; // no lone last word when a narrow screen forces a wrap
 
       @include breakpoint($small) {
-        font-size: $type-size-1;
+        font-size: 2.2em; // a little under $type-size-1, so longer post titles fit on one line
+      }
+
+      @include breakpoint($medium) {
+        font-size: unquote("min(2.2em, 3vw)"); // shrinks with the window to stay on one line
       }
     }
   }

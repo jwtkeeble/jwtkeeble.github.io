@@ -2,129 +2,470 @@
    HOME (landing page)
    ========================================================================== */
 
-.home {
-  max-width: 1000px;
-  margin: 0 auto;
-  padding: 1.5em 0 2em;
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("../fonts/schibsted-grotesk/schibsted-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
 
-  section {
-    margin-bottom: 3em;
+.home {
+  --home-accent: #00708f;
+  --home-on-accent: #fff;
+  --home-card: #fff;
+  --home-line: #cdd2d6;
+  --home-muted: #525b66;
+  --home-bar: #a3abb3;
+  // chart ramp: one hue, least to most magic
+  --home-lo: #b5dbe5;
+  --home-hi: #07455a;
+
+  max-width: calc(#{$x-large} - 2em); // lines up with the menu
+  margin: 0 auto;
+  padding: 2em 0 1em;
+  font-family: "Schibsted Grotesk", $sans-serif;
+  line-height: 1.6;
+
+  > section {
+    margin-bottom: 5em;
   }
 
-  h1 {
-    margin: 0 0 0.3em;
-    line-height: 1.1;
+  h1, h2, h3 {
+    font-family: inherit;
+    text-wrap: balance;
+  }
+
+  dt, dd {
+    font-family: inherit;
   }
 
   h2 {
-    margin: 0 0 1em;
+    margin: 0 0 0.6em;
+    padding: 0;
+    border: 0;
+    font-size: 1.75em;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+
+  h3 {
+    margin: 0 0 0.5em;
+    font-size: 1.15em;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 68ch;
+    margin-bottom: 1em;
+  }
+
+  a {
+    color: var(--home-accent);
+    text-underline-offset: 0.2em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--home-accent);
+    outline-offset: 3px;
   }
 }
 
-.home__intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.5em;
+html[data-theme="dark"] .home {
+  --home-accent: #3cc8ce;
+  --home-on-accent: #10212a;
+  --home-card: #2d333f;
+  --home-line: #434b59;
+  --home-muted: #b4bcc8;
+  --home-bar: #6f7a8a;
+  --home-lo: #2a5661;
+  --home-hi: #b8f3ef;
+}
 
-  @include breakpoint($medium) {
-    flex-direction: row;
+/* Introduction */
+
+.home__hero {
+  display: grid;
+  gap: 3em;
+
+  @include breakpoint($large) {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     align-items: center;
-    gap: 2.5em;
+    gap: 4em;
+  }
+
+  h1 {
+    margin: 0 0 0.5em;
+    font-size: unquote("clamp(2rem, 1.3rem + 2.2vw, 2.8rem)"); // unquoted: this Sass version cannot add rem and vw
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: wrap; // balancing would leave "I build" alone on the first line
+
+    span {
+      white-space: nowrap;
+    }
   }
 }
 
-.home__photo {
-  flex: none;
-  width: 120px;
-  height: 120px;
-  object-fit: cover;
-  border-radius: 50%;
-
-  @include breakpoint($medium) {
-    width: 180px;
-    height: 180px;
-  }
-}
-
-.page__content .home__tagline {
-  margin-bottom: 0.8em;
-  font-size: $type-size-4;
+.home .home__who {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin-bottom: 1.75em;
   line-height: 1.4;
-  text-wrap: balance;
+
+  img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+
+  span {
+    color: var(--home-muted);
+  }
+
+  strong {
+    color: var(--global-text-color);
+  }
 }
 
-.home__links {
+.home .home__actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6em 1.2em;
+  gap: 0.75em;
+  margin: 1.75em 0 1.25em;
+}
 
-  .btn {
-    margin: 0;
-    font-size: 0.9em;
-    text-decoration: none;
+.home .home__btn {
+  padding: 0.7em 1.4em;
+  border: 1px solid var(--home-accent);
+  border-radius: 6px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--home-card);
+  }
+
+  &--primary,
+  &--primary:hover {
+    color: var(--home-on-accent);
+    background: var(--home-accent);
+  }
+
+  &--primary:hover {
+    filter: brightness(1.1);
   }
 }
 
-// --global-text-color-light is too dark to read on the dark theme
-.home__muted {
-  opacity: 0.8;
+.home .home__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 1.5em;
+  margin-bottom: 0;
 }
+
+/* Nuclear chart */
+
+.home .home__chart {
+  display: block;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+
+  svg {
+    display: block;
+    overflow: visible;
+    width: 100%;
+    height: auto;
+  }
+
+  rect {
+    width: 11px;
+    height: 11px;
+    rx: 1.5px;
+  }
+
+  .cell {
+    fill: var(--home-hi);
+    fill: color-mix(in oklab, var(--home-hi) var(--t), var(--home-lo));
+  }
+
+  rect.blank {
+    fill: var(--home-card);
+    stroke: var(--home-line);
+  }
+
+  rect.is-stable {
+    stroke: var(--global-text-color);
+    stroke-width: 1.5;
+  }
+
+  // the magic numbers 2, 8, 20, 28 and 40
+  line {
+    stroke: var(--home-muted);
+    stroke-dasharray: 4 3;
+    pointer-events: none;
+  }
+
+  // limits of the known bound nuclei
+  .drip {
+    fill: none;
+    stroke: var(--home-muted);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  .axis {
+    fill: var(--home-muted);
+    font-size: 14px;
+    text-anchor: middle;
+
+    @media (max-width: 480px) {
+      font-size: 17px;
+    }
+  }
+
+  // every other element, where there is room
+  .minor {
+    font-size: 12px;
+
+    @media (max-width: 480px) {
+      display: none;
+    }
+  }
+
+  .magic {
+    fill: var(--global-text-color);
+    font-weight: 700;
+  }
+
+  rect.is-active {
+    stroke: #f08c00;
+    stroke-width: 3;
+  }
+
+  p {
+    margin: 0.5em auto 0;
+    font-size: 0.9em;
+    text-align: center;
+  }
+
+  figcaption {
+    max-width: 46ch;
+    margin: 0.4em auto 0;
+    color: var(--home-muted);
+    font-family: inherit;
+    font-size: 0.85em;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+.home__chart-key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.2em 0.6em;
+
+  i {
+    width: 7em;
+    height: 0.7em;
+    border-radius: 3px;
+    background: linear-gradient(to right in oklab, var(--home-lo), var(--home-hi));
+  }
+
+  .blank,
+  .stable {
+    display: inline-block;
+    width: 0.8em;
+    height: 0.8em;
+    margin: 0 0.5em 0 0.6em;
+    background: var(--home-card);
+    border: 1px solid var(--home-bar);
+  }
+
+  .stable {
+    background: none;
+    border: 2px solid var(--global-text-color);
+  }
+}
+
+/* Roles */
+
+.home .home__lead {
+  font-size: 1.15em;
+}
+
+.page__content .home__roles {
+  display: grid;
+  gap: 1.5em 2em;
+  margin: 1.75em 0;
+
+  @include breakpoint($small) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  @include breakpoint($large) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  div {
+    padding-top: 0.9em;
+    border-top: 2px solid var(--home-accent);
+  }
+
+  dt {
+    margin: 0 0 0.25em;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 1em;
+  }
+}
+
+/* Projects */
 
 .home__cards {
   display: grid;
   gap: 1.25em;
-  margin-bottom: 1.5em;
+  margin: 1.25em 0 1.75em;
 
-  @include breakpoint($medium) {
-    grid-template-columns: 1fr 1fr;
+  @include breakpoint($large) {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
 .home__card {
   display: flex;
   flex-direction: column;
-  padding: 1.25em;
-  border: 1px solid var(--global-border-color);
-  border-radius: $border-radius;
+  padding: 1.5em;
+  background: var(--home-card);
+  border: 1px solid var(--home-line);
+  border-radius: 10px;
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .home__tools {
+    margin-top: auto; // line up the tools and links across a row
+    color: var(--home-muted);
+  }
+}
+
+.home__card--feature {
+  display: grid;
+  gap: 2em;
 
   h3 {
-    margin: 0 0 0.6em;
-    font-size: 1.1em;
+    font-size: 1.4em;
   }
 
-  p {
-    margin-bottom: 0.8em;
+  @include breakpoint($large) {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3.5em;
+    padding: 2.25em;
+  }
+}
+
+.home .home__bars {
+  display: block;
+  margin: 0;
+
+  figcaption {
+    margin: 0 0 1em;
+    color: inherit;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.4;
   }
 
-  .home__muted {
-    margin-top: auto; // line up the tools and links across a row
+  dl {
+    margin: 0;
   }
 
-  .home__card-links {
-    margin-bottom: 0;
+  dt {
+    margin: 0 0 0.2em;
+    color: var(--home-muted);
+    font-weight: 400;
+  }
 
-    a {
-      margin-right: 1em;
-    }
+  dd {
+    display: flex;
+    align-items: center;
+    gap: 0.75em;
+    margin: 0 0 0.9em;
+    padding-right: 4em; // room for the value beside a full-width bar
+    font-size: 1em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  i {
+    flex: none;
+    height: 20px;
+    background: var(--home-bar);
+    border-radius: 0 4px 4px 0;
+  }
+
+  .is-after i {
+    background: var(--home-accent);
+  }
+}
+
+/* Background */
+
+.home__background {
+  display: grid;
+  gap: 2em;
+
+  @include breakpoint($large) {
+    grid-template-columns: 1.6fr 1fr;
+    gap: 4em;
   }
 }
 
 .page__content .home__timeline {
-  margin: 0 0 1.5em;
+  margin: 0;
 
   dt {
     margin: 0;
+    color: var(--home-muted);
+    font-weight: 400;
   }
 
   dd {
-    margin: 0 0 1em;
+    margin: 0 0 1.1em;
     font-size: 1em;
   }
 
-  @include breakpoint($medium) {
+  @include breakpoint($small) {
     display: grid;
     grid-template-columns: 9em 1fr;
+    align-content: start;
+  }
+}
+
+/* Footer: end the homepage with it, instead of pinning it over the content */
+
+body:has(.home) {
+  margin-bottom: 0 !important; // a script reserves space for the pinned footer
+
+  .page__footer {
+    position: relative;
+    color: #d5dae1;
+    background: #1a1d24;
+
+    a {
+      color: inherit;
+    }
   }
 }

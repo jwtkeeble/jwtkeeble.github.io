@@ -27,3 +27,7 @@ For a fixed number of configurations, we find that states with larger non-stabil
 **Authors:** James W. T. Keeble, Alessandro Lovato, Caroline E. P. Robin
 
 **Links:** [arXiv:2603.28646](https://arxiv.org/abs/2603.28646) · [PDF](https://arxiv.org/pdf/2603.28646) · [INSPIRE HEP](https://inspirehep.net/arxiv/2603.28646)
+
+<!-- Uncomment when the blog post is published (it is in _drafts/ until then):
+**Blog post:** [A plain-language summary with interactive figures](/posts/2026-08-19/neural-quantum-states-non-stabilizer/)
+-->

@@ -1,8 +1,27 @@
 {% if post.read_time %}
-  {% assign words = post.content | strip_html | number_of_words %}
+  {% assign rt_html = post.content %}
 {% elsif page.read_time %}
-  {% assign words = page.content | strip_html | number_of_words %}
+  {% assign rt_html = page.content %}
 {% endif %}
+{% comment %} Skip <pre> blocks (plotly chart JSON, BibTeX) so they don't inflate the word count. {% endcomment %}
+{% assign rt_text = "" %}
+{% assign rt_chunks = rt_html | split: "<pre" %}
+{% for rt_chunk in rt_chunks %}
+  {% if forloop.first %}
+    {% assign rt_text = rt_text | append: rt_chunk %}
+  {% else %}
+    {% assign rt_rest = rt_chunk | split: "</pre>" %}
+    {% assign rt_text = rt_text | append: " " | append: rt_rest[1] %}
+  {% endif %}
+{% endfor %}
+{% comment %} Related-post cards can see unrendered markdown: also drop ``` fenced blocks. {% endcomment %}
+{% assign rt_fences = rt_text | split: "```" %}
+{% assign rt_text = "" %}
+{% for rt_chunk in rt_fences %}
+  {% assign rt_mod = forloop.index0 | modulo: 2 %}
+  {% if rt_mod == 0 %}{% assign rt_text = rt_text | append: " " | append: rt_chunk %}{% endif %}
+{% endfor %}
+{% assign words = rt_text | strip_html | number_of_words %}
 
 {% if site.words_per_minute %}
   {% if words < 180 %}

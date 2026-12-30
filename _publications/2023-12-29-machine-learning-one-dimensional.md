@@ -27,4 +27,6 @@ We compute the ground-state properties of fully polarized, trapped, one-dimensio
 
 **Links:** [Phys. Rev. A 108, 063320](https://journals.aps.org/pra/abstract/10.1103/PhysRevA.108.063320) · [arXiv:2304.04725](https://arxiv.org/abs/2304.04725) · [PDF](https://arxiv.org/pdf/2304.04725)
 
-
+<!-- Uncomment when the blog post is published (it is in _drafts/ until then):
+**Blog post:** [A plain-language summary with interactive figures](/posts/2023-04-10/one-dimensional-trapped-fermions/)
+-->

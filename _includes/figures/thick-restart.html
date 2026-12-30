@@ -1,0 +1,175 @@
+<!-- Interactive thick-restart Lanczos figure. The numbers are a real THAMES solve, written by
+     julia --project -t 16 bin/thames.jl 52Fe pf gxpf1a --nev 5 --work-log FILE
+     (the data rows are: matvec, E0..E4 in MeV, largest residual estimate in MeV). -->
+<figure class="trl" id="trl">
+<style>
+  .trl { margin: 1.5em 0; display: block; }
+  .trl svg { width: 100%; height: auto; display: block; }
+  .trl .controls { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; margin-bottom: .5em; }
+  .trl button { font: inherit; font-size: .8em; padding: .3em .8em; border: 1px solid #848b95; border-radius: 4px;
+                background: transparent; color: inherit; cursor: pointer; min-width: 5.5em; }
+  .trl input[type="range"] { flex: 1; min-width: 10em; }
+  .trl .info { font-size: .85em; margin: .4em 0; min-height: 3em; }
+  .trl text { fill: currentColor; font-size: 15px; }
+  .trl figcaption { color: inherit; font-family: inherit; font-size: .75em; opacity: .75; }
+</style>
+<div class="controls">
+  <button type="button" class="play">▶ Play</button>
+  <button type="button" class="back" aria-label="Previous step">‹ Step</button>
+  <button type="button" class="fwd" aria-label="Next step">Step ›</button>
+  <input type="range" aria-label="Position in the solve">
+</div>
+<p class="info" aria-live="off"></p>
+<svg viewBox="0 0 700 580" role="img" aria-label="Thick-restart Lanczos for iron-52: basis vectors in memory, the five lowest energies and the largest residual after each matrix-vector product"></svg>
+<figcaption>A real THAMES solve for the five lowest states of iron-52 (<em>pf</em> shell, GXPF1A, dimension 109,954,620). Dashed vertical lines mark restarts. The residual ‖<em>Hx</em> − <em>Ex</em>‖ measures how far an approximate state <em>x</em> is from being an exact one, and the solve stops when it is below 10<sup>−4</sup> MeV for all five. It is not the error on the energy, which goes roughly as the residual squared: here the energies are good to about 10<sup>−6</sup> MeV, a limit set by single-precision rounding.</figcaption>
+<script>
+(function () {
+  var m = 25, k = 10, TOL = 1e-4;
+  var DATA = [[5,-126.40357,-110.02482,-94.19741,-78.5475,-62.71082,10.93],[6,-130.63483,-115.84474,-101.42649,-87.17254,-73.03301,10.66],[7,-134.1688,-120.74,-107.51318,-94.36838,-81.33609,10.44],[8,-137.20493,-124.9415,-112.75145,-100.55226,-88.4072,10.24],[9,-139.91602,-128.62687,-117.34771,-105.98054,-94.6025,10.06],[10,-142.45313,-131.92576,-121.44382,-110.81696,-100.1208,9.863],[11,-144.87734,-134.86568,-125.08081,-115.12393,-105.05255,9.555],[12,-147.06128,-137.3789,-128.23677,-118.91519,-109.43725,9.162],[13,-148.79213,-139.45007,-130.94341,-122.23641,-113.32338,8.75],[14,-150.00251,-141.16381,-133.28412,-125.15124,-116.76868,8.361],[15,-150.78982,-142.62671,-135.33304,-127.72033,-119.84019,8.005],[16,-151.29146,-143.91127,-137.13147,-129.9946,-122.59153,7.656],[17,-151.61229,-145.04268,-138.69403,-132.00712,-125.04933,7.283],[18,-151.8171,-146.009,-140.02679,-133.77608,-127.23017,6.896],[19,-151.94473,-146.78997,-141.14544,-135.31924,-129.15891,6.526],[20,-152.02097,-147.38694,-142.08278,-136.66619,-130.87328,6.206],[21,-152.06464,-147.82769,-142.88133,-137.85471,-132.41262,5.931],[22,-152.08895,-148.15085,-143.58145,-138.91831,-133.80575,5.687],[23,-152.1024,-148.39312,-144.21783,-139.88369,-135.07591,5.48],[24,-152.11003,-148.58514,-144.82292,-140.77564,-136.24944,5.32],[25,-152.11461,-148.75219,-145.42829,-141.61547,-137.34999,5.192],[26,-152.11707,-148.88109,-145.91683,-142.23259,-138.14055,5.141],[27,-152.11958,-149.08578,-146.64365,-143.07845,-139.24622,4.939],[28,-152.12127,-149.31197,-147.24377,-143.72177,-140.08161,4.562],[29,-152.12285,-149.6361,-147.78337,-144.33861,-140.90364,4.476],[30,-152.1242,-149.99789,-148.13932,-144.85138,-141.60147,4.061],[31,-152.12539,-150.34035,-148.3679,-145.30668,-142.22708,3.982],[32,-152.12641,-150.61889,-148.52219,-145.72731,-142.80149,3.681],[33,-152.12718,-150.81216,-148.62871,-146.0965,-143.29389,3.534],[34,-152.12777,-150.95059,-148.7161,-146.45492,-143.76285,3.409],[35,-152.12818,-151.04223,-148.78917,-146.78346,-144.18447,3.281],[36,-152.12846,-151.10723,-148.85983,-147.10639,-144.59416,3.253],[37,-152.12864,-151.15231,-148.9308,-147.40878,-144.97506,3.069],[38,-152.12876,-151.18324,-149.00377,-147.67585,-145.31524,2.934],[39,-152.12884,-151.2046,-149.08032,-147.90296,-145.62,2.72],[40,-152.12888,-151.21846,-149.15462,-148.07835,-145.8805,2.584],[41,-152.1289,-151.22527,-149.20435,-148.17562,-146.04078,2.308],[42,-152.12892,-151.23279,-149.28017,-148.30273,-146.28723,2.673],[43,-152.12893,-151.23801,-149.35737,-148.41292,-146.55126,2.535],[44,-152.12894,-151.24105,-149.41987,-148.49182,-146.77204,2.318],[45,-152.12894,-151.24295,-149.47232,-148.55387,-146.96613,2.22],[46,-152.12895,-151.24417,-149.51723,-148.60627,-147.1457,2.094],[47,-152.12895,-151.24488,-149.55102,-148.64683,-147.29481,1.87],[48,-152.12895,-151.24526,-149.57492,-148.67737,-147.414,1.749],[49,-152.12895,-151.2455,-149.59419,-148.70449,-147.527,1.766],[50,-152.12895,-151.24566,-149.61077,-148.73115,-147.64565,1.789],[51,-152.12895,-151.24576,-149.62474,-148.75767,-147.76894,1.794],[52,-152.12895,-151.24582,-149.63639,-148.78442,-147.89293,1.789],[53,-152.12895,-151.24585,-149.64571,-148.81062,-148.00748,1.752],[54,-152.12895,-151.24588,-149.65356,-148.83784,-148.11423,1.628],[55,-152.12895,-151.24589,-149.659,-148.86079,-148.19308,1.402],[56,-152.12895,-151.24589,-149.66193,-148.87496,-148.23669,1.158],[57,-152.12895,-151.2459,-149.66541,-148.89438,-148.29141,1.25],[58,-152.12895,-151.2459,-149.66874,-148.91687,-148.34916,1.223],[59,-152.12895,-151.2459,-149.67141,-148.93892,-148.40063,1.106],[60,-152.12895,-151.2459,-149.67345,-148.95952,-148.4447,1.07],[61,-152.12895,-151.2459,-149.67526,-148.98162,-148.48839,1.098],[62,-152.12895,-151.24591,-149.67697,-149.00739,-148.53505,1.16],[63,-152.12895,-151.24591,-149.67871,-149.04023,-148.58787,1.229],[64,-152.12895,-151.24591,-149.6805,-149.08191,-148.64424,1.22],[65,-152.12895,-151.24591,-149.68225,-149.12996,-148.69607,1.147],[66,-152.12895,-151.24591,-149.68389,-149.17902,-148.73775,1.13],[67,-152.12895,-151.24591,-149.68549,-149.22749,-148.77112,1.159],[68,-152.12895,-151.24591,-149.68722,-149.27783,-148.80032,1.145],[69,-152.12895,-151.24591,-149.68875,-149.31873,-148.82136,0.9316],[70,-152.12895,-151.24591,-149.68985,-149.34569,-148.83449,0.93],[71,-152.12895,-151.24591,-149.69055,-149.3618,-148.8422,0.6608],[72,-152.12895,-151.24591,-149.69137,-149.37986,-148.85089,0.7198],[73,-152.12895,-151.24591,-149.69226,-149.39848,-148.86032,0.6786],[74,-152.12895,-151.24591,-149.69303,-149.4138,-148.86877,0.5971],[75,-152.12895,-151.24591,-149.69362,-149.42539,-148.8759,0.5128],[76,-152.12895,-151.24591,-149.69405,-149.43382,-148.88175,0.4402],[77,-152.12895,-151.24591,-149.69437,-149.44011,-148.88673,0.3831],[78,-152.12895,-151.24591,-149.69461,-149.44482,-148.89103,0.3335],[79,-152.12895,-151.24591,-149.69479,-149.44843,-148.89483,0.316],[80,-152.12895,-151.24591,-149.69492,-149.45129,-148.89837,0.2982],[81,-152.12895,-151.24591,-149.69502,-149.45344,-148.90152,0.2802],[82,-152.12895,-151.24591,-149.6951,-149.45515,-148.90451,0.2805],[83,-152.12895,-151.24591,-149.69515,-149.45645,-148.90727,0.2627],[84,-152.12895,-151.24591,-149.69518,-149.45732,-148.90946,0.2239],[85,-152.12895,-151.24591,-149.6952,-149.45784,-148.91099,0.2295],[86,-152.12895,-151.24591,-149.69522,-149.45818,-148.91213,0.1867],[87,-152.12895,-151.24591,-149.69523,-149.45858,-148.91358,0.2073],[88,-152.12895,-151.24591,-149.69524,-149.45896,-148.91526,0.2186],[89,-152.12895,-151.24591,-149.69526,-149.4593,-148.91707,0.2162],[90,-152.12895,-151.24591,-149.69526,-149.45955,-148.9188,0.2093],[91,-152.12895,-151.24591,-149.69527,-149.45973,-148.92032,0.19],[92,-152.12895,-151.24591,-149.69527,-149.45985,-148.92148,0.1644],[93,-152.12895,-151.24591,-149.69527,-149.45992,-148.92236,0.1463],[94,-152.12895,-151.24591,-149.69527,-149.45997,-148.9231,0.1373],[95,-152.12895,-151.24591,-149.69528,-149.46002,-148.92378,0.1348],[96,-152.12895,-151.24591,-149.69528,-149.46005,-148.92447,0.1341],[97,-152.12895,-151.24591,-149.69528,-149.46008,-148.92515,0.1353],[98,-152.12895,-151.24591,-149.69528,-149.4601,-148.92582,0.1311],[99,-152.12895,-151.24591,-149.69528,-149.46012,-148.92638,0.1155],[100,-152.12895,-151.24591,-149.69528,-149.46013,-148.9269,0.1538],[101,-152.12895,-151.24591,-149.69528,-149.46014,-148.92734,0.1081],[102,-152.12895,-151.24591,-149.69528,-149.46014,-148.92784,0.1243],[103,-152.12895,-151.24591,-149.69528,-149.46015,-148.92847,0.1329],[104,-152.12895,-151.24591,-149.69528,-149.46016,-148.92915,0.1365],[105,-152.12895,-151.24591,-149.69528,-149.46016,-148.92985,0.1323],[106,-152.12895,-151.24591,-149.69528,-149.46017,-148.93045,0.1206],[107,-152.12895,-151.24591,-149.69528,-149.46017,-148.93093,0.1058],[108,-152.12895,-151.24591,-149.69528,-149.46017,-148.93129,0.09146],[109,-152.12895,-151.24591,-149.69528,-149.46017,-148.93156,0.07967],[110,-152.12895,-151.24591,-149.69528,-149.46017,-148.93176,0.06519],[111,-152.12895,-151.24591,-149.69528,-149.46017,-148.93189,0.05061],[112,-152.12895,-151.24591,-149.69528,-149.46017,-148.93197,0.04031],[113,-152.12895,-151.24591,-149.69528,-149.46017,-148.93201,0.02982],[114,-152.12895,-151.24591,-149.69528,-149.46017,-148.93204,0.01936],[115,-152.12895,-151.24591,-149.69528,-149.46017,-148.93205,0.01563],[116,-152.12895,-151.24591,-149.69528,-149.46017,-148.93205,0.01471],[117,-152.12895,-151.24591,-149.69528,-149.46017,-148.93206,0.01568],[118,-152.12895,-151.24591,-149.69528,-149.46017,-148.93207,0.01351],[119,-152.12895,-151.24591,-149.69528,-149.46017,-148.93207,0.01118],[120,-152.12895,-151.24591,-149.69528,-149.46017,-148.93208,0.009448],[121,-152.12895,-151.24591,-149.69528,-149.46017,-148.93208,0.007618],[122,-152.12895,-151.24591,-149.69528,-149.46017,-148.93208,0.006077],[123,-152.12895,-151.24591,-149.69528,-149.46017,-148.93208,0.004916],[124,-152.12895,-151.24591,-149.69528,-149.46017,-148.93208,0.003935],[125,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.003087],[126,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.002327],[127,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.001773],[128,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.001377],[129,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.001023],[130,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.001258],[131,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0007289],[132,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.000716],[133,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0006503],[134,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0005923],[135,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0005213],[136,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0004421],[137,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.000374],[138,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0003208],[139,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0002835],[140,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0002418],[141,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0001989],[142,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.000171],[143,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0001404],[144,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0001035],[145,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,0.0001018],[146,-152.12895,-151.24591,-149.69528,-149.46017,-148.93209,7.995e-05]];
+  var root = document.getElementById("trl"), svg = root.querySelector("svg"), info = root.querySelector(".info"),
+      slider = root.querySelector("input"), play = root.querySelector(".play");
+  var NS = "http://www.w3.org/2000/svg", KEPT = "#e8a33d", NEW = "#5b8ff9", GREY = "#848b95";
+  var COLOURS = ["#5b8ff9", "#f06a6a", "#3fb68b", "#b07cd8", "#e8a33d"];
+  var first = DATA[0][0], last = DATA[DATA.length - 1][0];
+  var row = {};
+  DATA.forEach(function (d) { row[d[0]] = d; });
+
+  /* One frame per matvec, plus one for each restart (after the matvec that filled the basis). */
+  var frames = [];
+  for (var n = 1, used = 0, kept = 0, restarts = 0; n <= last; n++) {
+    used++;
+    frames.push({ n: n, used: used, kept: kept, restarts: restarts });
+    if (used === m && n < last) {
+      used = kept = k; restarts++;
+      frames.push({ n: n, used: used, kept: kept, restarts: restarts, restart: true });
+    }
+  }
+  var marks = frames.filter(function (f) { return f.restart; }).map(function (f) { return f.n; });
+
+  function el(tag, attrs, parent, text) {
+    var e = document.createElementNS(NS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    (parent || svg).appendChild(e);
+    return e;
+  }
+  var X0 = 66, X1 = 686;
+  function x(n) { return X0 + (n - first) / (last - first) * (X1 - X0); }
+
+  /* basis slots */
+  el("text", { x: 0, y: 16, style: "font-weight:bold" }, svg, "Vectors held in GPU memory (at most " + m + ")");
+  var slots = [], w = 700 / m;
+  for (var i = 0; i < m; i++)
+    slots.push(el("rect", { x: i * w + 2, y: 28, width: w - 4, height: 34, rx: 3, stroke: GREY, "stroke-width": 1.2 }));
+  [[0, KEPT, "kept from before the restart"], [250, NEW, "added since, one per matvec"], [490, "none", "empty"]]
+    .forEach(function (l) {
+      el("rect", { x: l[0] + 2, y: 74, width: 13, height: 13, rx: 2, fill: l[1], stroke: l[1] === "none" ? GREY : l[1] });
+      el("text", { x: l[0] + 21, y: 86 }, svg, l[2]);
+    });
+
+  function ticks(lo, hi, count) {
+    var raw = (hi - lo) / count, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = p * (raw / p > 5 ? 10 : raw / p > 2 ? 5 : raw / p > 1 ? 2 : 1), out = [];
+    for (var v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(v);
+    return out;
+  }
+  function axes(top, bottom, y, values, label, title) {
+    el("text", { x: 0, y: top - 14, style: "font-weight:bold" }, svg, title);
+    values.forEach(function (v) {
+      el("line", { x1: X0, x2: X1, y1: y(v), y2: y(v), stroke: GREY, "stroke-opacity": 0.25 });
+      el("text", { x: X0 - 8, y: y(v) + 5, "text-anchor": "end" }, svg, label(v));
+    });
+    marks.forEach(function (n) {
+      el("line", { x1: x(n), x2: x(n), y1: top, y2: bottom, stroke: GREY, "stroke-width": 1.2, "stroke-dasharray": "5 4" });
+    });
+  }
+
+  /* energies */
+  /* the axis is cut off 16 MeV above the bottom: the first estimates are far higher and would squash the final levels */
+  var eLo = Math.floor(DATA[DATA.length - 1][1] - 0.5), eHi = eLo + 16;
+  el("rect", { x: X0, y: 128, width: X1 - X0 + 6, height: 236 }, el("clipPath", { id: "trl-clip" }, el("defs", {})));
+  function yE(v) { return 360 - (v - eLo) / (eHi - eLo) * 232; }
+  axes(128, 360, yE, ticks(eLo, eHi, 5), function (v) { return String(v).replace("-", "−"); },
+       "Five lowest energies (MeV; early, higher estimates are off the top)");
+
+  /* residual, log scale */
+  var res = DATA.map(function (d) { return d[6]; });
+  var rLo = Math.floor(Math.log10(Math.min.apply(null, res.concat(TOL)))),
+      rHi = Math.ceil(Math.log10(Math.max.apply(null, res)));
+  function yR(v) { return 540 - (Math.log10(v) - rLo) / (rHi - rLo) * 130; }
+  var decades = [];
+  for (var d = rLo; d <= rHi; d++) decades.push(Math.pow(10, d));
+  axes(410, 540, yR, decades, function (v) {
+    var p = Math.round(Math.log10(v));
+    return "10" + String(p).split("").map(function (c) { return c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c]; }).join("");
+  }, "Largest residual ‖Hx − Ex‖ (MeV): the stopping test, not the energy error");
+  el("line", { x1: X0, x2: X1, y1: yR(TOL), y2: yR(TOL), stroke: "#3fb68b", "stroke-width": 1.5 });
+  el("text", { x: X0 + 6, y: yR(TOL) - 6 }, svg, "stopping tolerance");
+  ticks(first, last, 8).forEach(function (n) {
+    el("text", { x: x(n), y: 558, "text-anchor": "middle" }, svg, n);
+  });
+  el("text", { x: (X0 + X1) / 2, y: 577, "text-anchor": "middle" }, svg, "matrix-vector products (matvecs)");
+
+  /* curves: faint over the whole solve, solid up to the current matvec */
+  function curve(col, y, colour, clip) {
+    var group = el("g", clip ? { "clip-path": "url(#trl-clip)" } : {});
+    function path(upto) {
+      return DATA.filter(function (d) { return d[0] <= upto; })
+        .map(function (d, i) { return (i ? "L" : "M") + x(d[0]).toFixed(1) + " " + y(d[col]).toFixed(1); }).join("");
+    }
+    el("path", { d: path(last), fill: "none", stroke: colour, "stroke-width": 1.5, "stroke-opacity": 0.2 }, group);
+    var line = el("path", { fill: "none", stroke: colour, "stroke-width": 2.2 }, group),
+        dot = el("circle", { r: 4, fill: colour }, group);
+    return function (n) {
+      var d = row[n];
+      line.setAttribute("d", d ? path(n) : "");
+      dot.style.display = d ? "" : "none";
+      if (d) { dot.setAttribute("cx", x(n)); dot.setAttribute("cy", y(d[col])); }
+    };
+  }
+  var curves = [1, 2, 3, 4, 5].map(function (c) { return curve(c, yE, COLOURS[c - 1], true); });
+  curves.push(curve(6, yR, "currentColor"));
+
+  var at = frames.length - 1, timer = null;
+  function show(i) {
+    at = i;
+    var f = frames[i], d = row[f.n];
+    slider.value = i;
+    slots.forEach(function (s, j) {
+      s.setAttribute("fill", j < f.kept ? KEPT : j < f.used ? NEW : "transparent");
+    });
+    curves.forEach(function (c) { c(f.n); });
+    var text;
+    if (f.restart)
+      text = "Restart " + f.restarts + ": memory is full, so the " + m + " vectors are combined into the " + k +
+             " best approximate states and the solve carries on from there.";
+    else {
+      text = "Matvec " + f.n + " of " + last + (f.restarts ? ", after " + f.restarts + " restart" +
+             (f.restarts > 1 ? "s" : "") : "") + ". ";
+      text += d ? "Ground state " + d[1].toFixed(4).replace("-", "−") + " MeV, largest residual " +
+                  d[6].toExponential(1).replace("-", "−") + " MeV."
+                : "Five energies need at least five vectors.";
+      if (f.n === last && d[6] < TOL) text += " Converged.";
+    }
+    info.textContent = text;
+  }
+  function stop() { clearTimeout(timer); timer = null; play.textContent = "▶ Play"; }
+  function tick() {
+    if (at >= frames.length - 1) return stop();
+    show(at + 1);
+    timer = setTimeout(tick, frames[at].restart ? 1600 : 170);
+  }
+  play.addEventListener("click", function () {
+    if (timer) return stop();
+    if (at >= frames.length - 1) show(0);
+    play.textContent = "❚❚ Pause";
+    timer = setTimeout(tick, 170);
+  });
+  root.querySelector(".back").addEventListener("click", function () { stop(); show(Math.max(0, at - 1)); });
+  root.querySelector(".fwd").addEventListener("click", function () { stop(); show(Math.min(frames.length - 1, at + 1)); });
+  slider.min = 0; slider.max = frames.length - 1;
+  slider.addEventListener("input", function () { stop(); show(+slider.value); });
+  show(at);
+})();
+</script>
+</figure>

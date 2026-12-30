@@ -33,4 +33,6 @@ The Variational Monte Carlo (VMC) method has recently seen important advances th
 
 **Links:** [Phil. Trans. A. 382, 2275](https://royalsocietypublishing.org/rsta/article/382/2275/20240057/112593/Second-order-optimization-strategies-for-neural) · [arXiv:2401.17550](https://arxiv.org/abs/2401.17550) · [PDF](https://arxiv.org/pdf/2401.17550)
 
-
+<!-- Uncomment when the blog post is published (it is in _drafts/ until then):
+**Blog post:** [A plain-language summary with interactive figures](/posts/2024-01-31/second-order-optimisation-nqs/)
+-->
